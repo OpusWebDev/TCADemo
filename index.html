@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>The Cake Addict - Home</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--===============================================================================================-->
+	<link rel="icon" type="image/png" href="images/icons/favicon.png"/>
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/bootstrap/css/bootstrap.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="fonts/themify/themify-icons.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/animate/animate.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/css-hamburgers/hamburgers.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/animsition/css/animsition.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/select2/select2.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/daterangepicker/daterangepicker.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/slick/slick.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/lightbox2/css/lightbox.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="css/util.css">
+	<link rel="stylesheet" type="text/css" href="css/main.css">
+<!--===============================================================================================-->
+	<style>
+		/* AI Chat Widget Styles */
+		.ai-chat-widget {
+			position: fixed;
+			bottom: 20px;
+			right: 20px;
+			z-index: 9999;
+		}
+
+		.ai-chat-button {
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, #FF40EC, #FF69B4);
+			border: none;
+			box-shadow: 0 4px 20px rgba(255, 64, 236, 0.4);
+			cursor: pointer;
+			transition: all 0.3s ease;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.ai-chat-button:hover {
+			transform: scale(1.1);
+			box-shadow: 0 6px 30px rgba(255, 64, 236, 0.6);
+		}
+
+		.ai-chat-button img {
+			width: 35px;
+			height: 35px;
+			border-radius: 50%;
+			object-fit: cover;
+		}
+
+		.ai-chat-pulse {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			border-radius: 50%;
+			background: rgba(255, 64, 236, 0.3);
+			animation: pulse 2s infinite;
+		}
+
+		@keyframes pulse {
+			0% {
+				transform: scale(1);
+				opacity: 1;
+			}
+			100% {
+				transform: scale(1.4);
+				opacity: 0;
+			}
+		}
+
+		.ai-chat-interface {
+			position: fixed;
+			bottom: 90px;
+			right: 20px;
+			width: 350px;
+			height: 500px;
+			background: white;
+			border-radius: 20px;
+			box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+			display: none;
+			flex-direction: column;
+			z-index: 9998;
+			overflow: hidden;
+			animation: slideUp 0.3s ease;
+		}
+
+		@keyframes slideUp {
+			from {
+				transform: translateY(20px);
+				opacity: 0;
+			}
+			to {
+				transform: translateY(0);
+				opacity: 1;
+			}
+		}
+
+		.ai-chat-header {
+			background: linear-gradient(135deg, #FF40EC, #FF69B4);
+			color: white;
+			padding: 15px 20px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.ai-chat-header-info {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.ai-chat-header img {
+			width: 30px;
+			height: 30px;
+			border-radius: 50%;
+			object-fit: cover;
+		}
+
+		.ai-chat-header h4 {
+			margin: 0;
+			font-size: 16px;
+			font-weight: 600;
+		}
+
+		.ai-chat-header p {
+			margin: 0;
+			font-size: 12px;
+			opacity: 0.9;
+		}
+
+		.ai-chat-close {
+			background: none;
+			border: none;
+			color: white;
+			font-size: 20px;
+			cursor: pointer;
+			padding: 0;
+			width: 25px;
+			height: 25px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.ai-chat-messages {
+			flex: 1;
+			padding: 20px;
+			overflow-y: auto;
+			display: flex;
+			flex-direction: column;
+			gap: 15px;
+		}
+
+		.ai-message, .user-message {
+			max-width: 80%;
+			padding: 12px 16px;
+			border-radius: 18px;
+			font-size: 14px;
+			line-height: 1.4;
+		}
+
+		.ai-message {
+			background: #f5f5f5;
+			align-self: flex-start;
+			border-bottom-left-radius: 4px;
+		}
+
+		.user-message {
+			background: linear-gradient(135deg, #FF40EC, #FF69B4);
+			color: white;
+			align-self: flex-end;
+			border-bottom-right-radius: 4px;
+		}
+
+		.ai-chat-input-area {
+			padding: 15px 20px;
+			border-top: 1px solid #eee;
+			display: flex;
+			gap: 10px;
+			align-items: center;
+		}
+
+		.ai-chat-input {
+			flex: 1;
+			border: 1px solid #ddd;
+			border-radius: 20px;
+			padding: 10px 15px;
+			font-size: 14px;
+			outline: none;
+			transition: border-color 0.3s ease;
+		}
+
+		.ai-chat-input:focus {
+			border-color: #FF40EC;
+		}
+
+		.ai-chat-send {
+			background: linear-gradient(135deg, #FF40EC, #FF69B4);
+			border: none;
+			border-radius: 50%;
+			width: 40px;
+			height: 40px;
+			color: white;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: transform 0.2s ease;
+		}
+
+		.ai-chat-send:hover {
+			transform: scale(1.1);
+		}
+
+		.typing-indicator {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			padding: 12px 16px;
+			background: #f5f5f5;
+			border-radius: 18px;
+			border-bottom-left-radius: 4px;
+			max-width: 80%;
+			align-self: flex-start;
+		}
+
+		.typing-dot {
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background: #999;
+			animation: typing 1.5s infinite;
+		}
+
+		.typing-dot:nth-child(2) {
+			animation-delay: 0.2s;
+		}
+
+		.typing-dot:nth-child(3) {
+			animation-delay: 0.4s;
+		}
+
+		@keyframes typing {
+			0%, 60%, 100% {
+				transform: translateY(0);
+				opacity: 0.4;
+			}
+			30% {
+				transform: translateY(-10px);
+				opacity: 1;
+			}
+		}
+
+		.quick-replies {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-top: 10px;
+		}
+
+		.quick-reply {
+			background: white;
+			border: 1px solid #FF40EC;
+			color: #FF40EC;
+			padding: 6px 12px;
+			border-radius: 15px;
+			font-size: 12px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+
+		.quick-reply:hover {
+			background: #FF40EC;
+			color: white;
+		}
+
+		@media (max-width: 768px) {
+			.ai-chat-interface {
+				width: calc(100vw - 40px);
+				height: 400px;
+				bottom: 80px;
+				right: 20px;
+			}
+		}
+	</style>
+</head>
+<body class="animsition">
+
+	<!-- Header -->
+	<header>
+		<!-- Header desktop -->
+		<div class="wrap-menu-header gradient1 trans-0-4">
+			<div class="container h-full">
+				<div class="wrap_header trans-0-3">
+					<!-- Logo -->
+					<div class="logo">
+						<a href="index.html">
+							<img src="images/icons/logo.png" alt="IMG-LOGO" data-logofixed="images/icons/logo2.png">
+						</a>
+					</div>
+
+					<!-- Menu -->
+					<div class="wrap_menu p-l-45 p-l-0-xl">
+						<nav class="menu">
+							<ul class="main_menu">
+								<li>
+									<a href="index.html">Home</a>
+								</li>
+
+								<li>
+									<a href="gallery.html">Gallery</a>
+								</li>
+
+								<li>
+									<a href="menu.html">Menu</a>
+								</li>
+
+								<li>
+									<a href="quote.html">Get Quote</a>
+								</li>
+
+							</ul>
+						</nav>
+					</div>
+
+					<!-- Social -->
+					<div class="social flex-w flex-l-m p-r-20">
+						<a href="https://www.facebook.com/thecakeaddictsabrina/reviews/?ref=page_internal"><i class="fa fa-facebook m-l-21" aria-hidden="true"></i></a>
+						
+
+						<button class="btn-show-sidebar m-l-33 trans-0-4"></button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Sidebar -->
+	<aside class="sidebar trans-0-4">
+		<!-- Button Hide sidebar -->
+		<button class="btn-hide-sidebar ti-close color0-hov trans-0-4"></button>
+
+		<!-- - -->
+		<ul class="menu-sidebar p-t-95 p-b-70">
+			<li class="t-center m-b-13">
+				<a href="index.html" class="txt19">Home</a>
+			</li>
+
+			<li class="t-center m-b-13">
+				<a href="gallery.html" class="txt19">Gallery</a>
+			</li>
+
+			<li class="t-center m-b-13">
+				<a href="menu.html" class="txt19">Menu</a>
+			</li>
+
+
+			<li class="t-center">
+				<!-- Button3 -->
+				<a href="quote.html" class="btn3 flex-c-m size13 txt11 trans-0-4 m-l-r-auto">
+					Get A Quote
+				</a>
+			</li>
+		</ul>
+
+		<!-- - -->
+		<div class="gallery-sidebar t-center p-l-60 p-r-60 p-b-40">
+			<!-- - -->
+			<h4 class="txt20 m-b-33">
+				Gallery
+			</h4>
+
+			<!-- Gallery -->
+			<div class="wrap-gallery-sidebar flex-w">
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-13.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-13.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-14.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-14.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-15.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-15.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-16.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-16.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-17.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-17.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-18.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-18.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-19.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-19.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-20.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-20.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-21.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-21.jpg" alt="GALLERY">
+				</a>
+			</div>
+		</div>
+	</aside>
+
+	<!-- Slide1 -->
+	<section class="section-slide">
+		<div class="wrap-slick1">
+			<div class="slick1">
+				<div class="item-slick1 item1-slick1" style="background-image: url(images/slide1-01.jpg);">
+					<div class="wrap-content-slide1 sizefull flex-col-c-m p-l-15 p-r-15 p-t-150 p-b-170">
+						<span class="caption1-slide1 txt1 t-center animated visible-false m-b-15" data-appear="fadeInDown">
+							Welcome to
+						</span>
+
+						<h2 class="caption2-slide1 tit1 t-center animated visible-false m-b-37" data-appear="fadeInUp">
+							The Cake Addict
+						</h2>
+
+						<div class="wrap-btn-slide1 animated visible-false" data-appear="zoomIn">
+							<!-- Button1 -->
+							<a href="menu.html" class="btn1 flex-c-m size1 txt3 trans-0-4" style="color: #FF40EC;">
+								Menu
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<div class="item-slick1 item2-slick1" style="background-image: url(images/slide1-02.jpg);">
+					<div class="wrap-content-slide1 sizefull flex-col-c-m p-l-15 p-r-15 p-t-150 p-b-170">
+						<span class="caption1-slide1 txt1 t-center animated visible-false m-b-15" data-appear="rollIn">
+							Baking Life's
+						</span>
+
+						<h2 class="caption2-slide1 tit1 t-center animated visible-false m-b-37" data-appear="lightSpeedIn">
+							Special Moments
+						</h2>
+
+						<div class="wrap-btn-slide1 animated visible-false" data-appear="slideInUp">
+							<!-- Button1 -->
+							<a href="menu.html" class="btn1 flex-c-m size1 txt3 trans-0-4" style="color: #FF40EC;">
+								Menu
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<div class="item-slick1 item3-slick1" style="background-image: url(images/slide1-03.jpg);">
+					<div class="wrap-content-slide1 sizefull flex-col-c-m p-l-15 p-r-15 p-t-150 p-b-170">
+						<span class="caption1-slide1 txt1 t-center animated visible-false m-b-15" data-appear="rotateInDownLeft">
+							Handcrafted Cakes
+						</span>
+
+						<h2 class="caption2-slide1 tit1 t-center animated visible-false m-b-37" data-appear="rotateInUpRight">
+							Made With Love
+						</h2>
+
+						<div class="wrap-btn-slide1 animated visible-false" data-appear="rotateIn">
+							<!-- Button1 -->
+							<a href="menu.html" class="btn1 flex-c-m size1 txt3 trans-0-4" style="color: #FF40EC;">
+								Menu
+							</a>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="wrap-slick1-dots"></div>
+		</div>
+	</section>
+
+	<!-- Welcome -->
+	<section class="section-welcome bg1-pattern p-t-120 p-b-105">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 p-t-45 p-b-30">
+					<div class="wrap-text-welcome t-center">
+						<span class="tit2 t-center" style="color: #FF40EC;">
+							Local Bakery
+						</span>
+
+						<h3 class="tit3 t-center m-b-35 m-t-5">
+							Welcome
+						</h3>
+
+						<p class="t-center m-b-22 size3 m-l-r-auto">
+							Baked with love, our local bakery on Beechwood Avenue in Edison, New Jersey, offers a delightful array of freshly baked goods. We use time-honored recipes and the finest local ingredients to create delicious breads, pastries, and custom cakes for our community. Stop by and experience the warmth and charm of our neighborhood bakery, where every bite tells a story of passion and quality.
+						</p>
+					</div>
+				</div>
+
+				<div class="col-md-6 p-b-30">
+					<div class="wrap-pic-welcome size2 bo-rad-10 hov-img-zoom m-l-r-auto">
+						<img src="images/intro.jpg" alt="IMG-OUR">
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Intro -->
+	<section class="section-intro">
+		<div class="header-intro parallax100 t-center p-t-135 p-b-158" style="background-image: url(images/bg-intro-01.jpg);">
+			<span class="tit2 p-l-15 p-r-15" style="color: #FF40EC;">
+				Discover
+			</span>
+
+			<h3 class="tit4 t-center p-l-15 p-r-15 p-t-3">
+				The Cake Addict
+			</h3>
+		</div>
+
+		<div class="content-intro bg-white p-t-77 p-b-133">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-4 p-t-30">
+						<!-- Block1 -->
+						<div class="blo1">
+							<div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
+								<a href="#"><img src="images/intro-01.jpg" alt="IMG-INTRO"></a>
+							</div>
+
+							<div class="wrap-text-blo1 p-t-35">
+								<a href="gallery.html"><h4 class="txt5 color0-hov trans-0-4 m-b-13">
+									Cake Catalog
+								</h4></a>
+
+								<p class="m-b-20">
+									Take a look at our extensive cake catalog, featuring a wide variety of flavors and designs. From classic chocolate to exotic fruit cakes, we have something for every occasion.
+								</p>
+
+								<a href="gallery.html" class="txt4">
+									Learn More
+									<i class="fa fa-long-arrow-right m-l-10" aria-hidden="true"></i>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-md-4 p-t-30">
+						<!-- Block1 -->
+						<div class="blo1">
+							<div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
+								<a href="gallery.html"><img src="images/intro-02.jpg" alt="IMG-INTRO"></a>
+							</div>
+
+							<div class="wrap-text-blo1 p-t-35">
+								<a href="#"><h4 class="txt5 color0-hov trans-0-4 m-b-13">
+									Cupcakes
+								</h4></a>
+
+								<p class="m-b-20">
+									Here is our amazing collection of handmade, customized cupcakes. Each cupcake is crafted with care and can be tailored to your unique tastes and special occasions.
+								</p>
+
+								<a href="gallery.html" class="txt4">
+									Learn More
+									<i class="fa fa-long-arrow-right m-l-10" aria-hidden="true"></i>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-md-4 p-t-30">
+						<!-- Block1 -->
+						<div class="blo1">
+							<div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
+								<a href="gallery.html"><img src="images/intro-03.jpg" alt="IMG-INTRO"></a>
+							</div>
+
+							<div class="wrap-text-blo1 p-t-35">
+								<a href="#"><h4 class="txt5 color0-hov trans-0-4 m-b-13">
+									Other Treats
+								</h4></a>
+
+								<p class="m-b-20">
+									We have much more to offer. Including a variety of cakesicles and other treats that are perfect for any occasion. Our selection is designed to satisfy every sweet tooth.
+								</p>
+
+								<a href="gallery.html" class="txt4">
+									Learn More
+									<i class="fa fa-long-arrow-right m-l-10" aria-hidden="true"></i>
+								</a>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Review -->
+	<section class="section-review p-t-115">
+		<!-- - -->
+		<div class="title-review t-center m-b-2">
+			<span class="tit2 p-l-15 p-r-15" style="color: #FF40EC;">
+				Customers Say
+			</span>
+
+			<h3 class="tit8 t-center p-l-20 p-r-15 p-t-3">
+				Review
+			</h3>
+		</div>
+
+		<!-- - -->
+		<div class="wrap-slick3">
+			<div class="slick3">
+				<div class="item-slick3 item1-slick3">
+					<div class="wrap-content-slide3 p-b-50 p-t-50">
+						<div class="container">
+							<div class="pic-review size14 bo4 wrap-cir-pic m-l-r-auto animated visible-false" data-appear="zoomIn">
+								<img src="images/avatar.png" alt="IGM-AVATAR">
+							</div>
+
+							<div class="content-review m-t-33 animated visible-false" data-appear="fadeInUp">
+								<p class="t-center txt12 size15 m-l-r-auto">
+									" A die hard fan of The Cake Addict, I recommend her desserts whole heartedly. The Cake Addict makes people simply happy with their creativity. The moist chocolate cake was divine, glossy and absolutely sparkling. Gulab Jamun cheesecake was light and delicate and hit the right notes. While the Raspberry and rose cheesecake buns made the taste buds dance in my mouth. This passionate dessert wizard creates the perfect balance of textures and flavors and color."
+								</p>
+
+								<div class="star-review fs-18 color0 flex-c-m m-t-12">
+									<i class="fa fa-star" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+								</div>
+
+								<div class="more-review txt4 t-center animated visible-false m-t-32" data-appear="fadeInUp">
+									Priyanka Sinha
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="item-slick3 item2-slick3">
+					<div class="wrap-content-slide3 p-b-50 p-t-50">
+						<div class="container">
+							<div class="pic-review size14 bo4 wrap-cir-pic m-l-r-auto animated visible-false" data-appear="zoomIn">
+								<img src="images/avatar.png" alt="IGM-AVATAR">
+							</div>
+
+							<div class="content-review m-t-33 animated visible-false" data-appear="fadeInUp">
+								<p class="t-center txt12 size15 m-l-r-auto">
+									"A sumptuous range of custom homemade delicacies! Highly recommended for those who are looking for organic, made at home sweets or savory dishes for an occasion, your family gathering or just to satiate the sweet tooth!
+I can't wait for Sabrina to start delivering in Manhattan too!"
+								</p>
+
+								<div class="star-review fs-18 color0 flex-c-m m-t-12">
+									<i class="fa fa-star" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+								</div>
+
+								<div class="more-review txt4 t-center animated visible-false m-t-32" data-appear="fadeInUp">
+									Sanjhi Khanna
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="item-slick3 item3-slick3">
+					<div class="wrap-content-slide3 p-b-50 p-t-50">
+						<div class="container">
+							<div class="pic-review size14 bo4 wrap-cir-pic m-l-r-auto animated visible-false" data-appear="zoomIn">
+								<img src="images/avatar.png" alt="IGM-AVATAR">
+							</div>
+
+							<div class="content-review m-t-33 animated visible-false" data-appear="fadeInUp">
+								<p class="t-center txt12 size15 m-l-r-auto">
+									"Amazing stuff from cake addict...
+
+Just try her cheesecake..
+
+To die for..
+
+I am happy I tried u saby..."
+								</p>
+
+								<div class="star-review fs-18 color0 flex-c-m m-t-12">
+									<i class="fa fa-star" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+									<i class="fa fa-star p-l-1" aria-hidden="true"></i>
+								</div>
+
+								<div class="more-review txt4 t-center animated visible-false m-t-32" data-appear="fadeInUp">
+									Aditi Goel Anpat
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			
+
+			<div class="wrap-slick3-dots m-t-30"></div>
+		</div>
+	</section>
+
+	<!-- Our menu -->
+	<section class="section-ourmenu bg2-pattern p-t-115 p-b-120">
+		<div class="container">
+			<div class="title-section-ourmenu t-center m-b-22">
+				<span class="tit2 t-center"style="color: #FF40EC;">
+					Discover
+				</span>
+
+				<h3 class="tit5 t-center m-t-2">
+					Our Menu
+				</h3>
+			</div>
+
+			<div class="row">
+				<div class="col-md-8">
+					<div class="row">
+						<div class="col-sm-6">
+							<!-- Item our menu -->
+							<div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+								<img src="images/our-menu-01.jpg" alt="IMG-MENU">
+
+								<!-- Button2 -->
+								<a href="menu.html" class="btn2 flex-c-m txt5 ab-c-m size4">
+									Cakes
+								</a>
+							</div>
+						</div>
+
+						<div class="col-sm-6">
+							<!-- Item our menu -->
+							<div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+								<img src="images/our-menu-05.jpg" alt="IMG-MENU">
+
+								<!-- Button2 -->
+								<a href="menu.html" class="btn2 flex-c-m txt5 ab-c-m size5">
+									Fillings
+								</a>
+							</div>
+						</div>
+
+						<div class="col-12">
+							<!-- Item our menu -->
+							<div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+								<img src="images/our-menu-13.jpg" alt="IMG-MENU">
+
+								<!-- Button2 -->
+								<a href="menu.html" class="btn2 flex-c-m txt5 ab-c-m size6">
+									Indian Fusion
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-4">
+					<div class="row">
+						<div class="col-12">
+							<!-- Item our menu -->
+							<div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+								<img src="images/our-menu-08.jpg" alt="IMG-MENU">
+
+								<!-- Button2 -->
+								<a href="menu.html" class="btn2 flex-c-m txt5 ab-c-m size7">
+									Desserts
+								</a>
+							</div>
+						</div>
+
+						<div class="col-12">
+							<!-- Item our menu -->
+							<div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+								<img src="images/our-menu-10.jpg" alt="IMG-MENU">
+
+								<!-- Button2 -->
+								<a href="menu.html" class="btn2 flex-c-m txt5 ab-c-m size8">
+									Cupcakes
+								</a>
+							</div>
+						</div>
+
+						<div class="col-12">
+							<!-- Item our menu -->
+							<div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+								<img src="images/our-menu-16.jpg" alt="IMG-MENU">
+
+								<!-- Button2 -->
+								<a href="menu.html" class="btn2 flex-c-m txt5 ab-c-m size9">
+									Sugar Free
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+
+	
+
+	<!-- Sign up -->
+	<div class="section-signup bg1-pattern p-t-85 p-b-85">
+		<form class="flex-c-m flex-w flex-col-c-m-lg p-l-5 p-r-5">
+			<span class="txt5 m-10">
+				Specials Sign up
+			</span>
+
+			<div class="wrap-input-signup size17 bo2 bo-rad-10 bgwhite pos-relative txt10 m-10">
+				<input class="bo-rad-10 sizefull txt10 p-l-20" type="text" name="email-address" placeholder="Email Adrress">
+				<i class="fa fa-envelope ab-r-m m-r-18" aria-hidden="true"></i>
+			</div>
+
+			<!-- Button3 -->
+			<button type="submit" class="btn3 flex-c-m size18 txt11 trans-0-4 m-10">
+				Sign-up
+			</button>
+		</form>
+	</div>
+
+
+	<!-- Footer -->
+	<footer class="bg1">
+		<div class="container p-t-40 p-b-70">
+			<div class="row">
+				<div class="col-sm-6 col-md-4 p-t-50">
+					<!-- - -->
+					<h4 class="txt13 m-b-33">
+						Contact Us
+					</h4>
+
+					<ul class="m-b-70">
+						<li class="txt14 m-b-14">
+							<i class="fa fa-map-marker fs-16 dis-inline-block size19" aria-hidden="true"></i>
+							Beechwood Ave, Edison, Middlesex County, New Jersey, USA
+						</li>
+
+						<li class="txt14 m-b-14">
+							<i class="fa fa-phone fs-16 dis-inline-block size19" aria-hidden="true"></i>
+							(+1) (347)-445-0878
+						</li>
+
+						<li class="txt14 m-b-14">
+							<i class="fa fa-envelope fs-13 dis-inline-block size19" aria-hidden="true"></i>
+							info@thecakeaddictsabrina.com
+						</li>
+					</ul>
+
+					<!-- - -->
+					<h4 class="txt13 m-b-32">
+						Opening Times
+					</h4>
+
+					<ul>
+						<li class="txt14">
+							Mon- Fri: 10 am - 7 pm
+						</li>
+
+						<li class="txt14">
+							Sat  - Sun: 11 am - 5 pm
+						</li>
+					</ul>
+				</div>
+
+				
+
+				<div class="col-sm-6 col-md-4 p-t-50">
+					<!-- - -->
+					<h4 class="txt13 m-b-38">
+						Gallery
+					</h4>
+
+					<!-- Gallery footer -->
+					<div class="wrap-gallery-sidebar flex-w">
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-13.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-13.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-14.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-14.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-15.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-15.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-16.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-16.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-17.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-17.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-18.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-18.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-19.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-19.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-20.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-20.jpg" alt="GALLERY">
+				</a>
+
+				<a class="item-gallery-sidebar wrap-pic-w" href="images/photo-gallery-21.jpg" data-lightbox="gallery-footer">
+					<img src="images/photo-gallery-21.jpg" alt="GALLERY">
+				</a>
+			</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="end-footer bg2">
+			<div class="container">
+				<div class="flex-sb-m flex-w p-t-22 p-b-22">
+					<div class="p-t-5 p-b-5">
+						
+						<a href="#" class="fs-15 c-white"><i class="fa fa-facebook m-l-18" aria-hidden="true"></i></a>
+						
+					</div>
+
+					<div class="txt17 p-r-20 p-t-5 p-b-5">
+						Copyright &copy; 2025 All rights reserved  |  This could be yours. Made with <a href="https://opuswebdev.vercel.app/" target="_blank">Opus</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- AI Chat Widget -->
+	<div class="ai-chat-widget">
+		<button class="ai-chat-button" id="aiChatButton">
+			<div class="ai-chat-pulse"></div>
+			<img src="images/ai.jpg" alt="AI Assistant">
+		</button>
+
+		<div class="ai-chat-interface" id="aiChatInterface">
+			<div class="ai-chat-header">
+				<div class="ai-chat-header-info">
+					<img src="images/ai.jpg" alt="AI Assistant">
+					<div>
+						<h4>Cake Assistant</h4>
+						<p>Online now</p>
+					</div>
+				</div>
+				<button class="ai-chat-close" id="aiChatClose">×</button>
+			</div>
+
+			<div class="ai-chat-messages" id="aiChatMessages">
+				<div class="ai-message">
+					👋 Hi! I'm your Cake Assistant powered by Gemini AI. I'm here to help you with:
+					<div class="quick-replies">
+						<span class="quick-reply" onclick="sendQuickReply('What cakes do you offer?')">Our Menu</span>
+						<span class="quick-reply" onclick="sendQuickReply('How do I place an order?')">Ordering</span>
+						<span class="quick-reply" onclick="sendQuickReply('What are your hours?')">Hours</span>
+						<span class="quick-reply" onclick="sendQuickReply('Where are you located?')">Location</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="ai-chat-input-area">
+				<input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask me about our cakes...">
+				<button class="ai-chat-send" id="aiChatSend">
+					<i class="fa fa-paper-plane" aria-hidden="true"></i>
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Back to top -->
+	<div class="btn-back-to-top bg0-hov" id="myBtn">
+		<span class="symbol-btn-back-to-top">
+			<i class="fa fa-angle-double-up" aria-hidden="true"></i>
+		</span>
+	</div>
+
+	<!-- Container Selection1 -->
+	<div id="dropDownSelect1"></div>
+
+	<!-- Modal Video 01-->
+	<div class="modal fade" id="modal-video-01" tabindex="-1" role="dialog" aria-hidden="true">
+
+		<div class="modal-dialog" role="document" data-dismiss="modal">
+			<div class="close-mo-video-01 trans-0-4" data-dismiss="modal" aria-label="Close">&times;</div>
+
+			<div class="wrap-video-mo-01">
+				<div class="w-full wrap-pic-w op-0-0"><img src="images/icons/video-16-9.jpg" alt="IMG"></div>
+				<div class="video-mo-01">
+					<iframe src="https://www.youtube.com/embed/5k1hSu2gdKE?rel=0&amp;showinfo=0" allowfullscreen></iframe>
+				</div>
+			</div>
+		</div>
+	</div>
+
+<!--===============================================================================================-->
+	<script type="text/javascript" src="vendor/jquery/jquery-3.2.1.min.js"></script>
+<!--===============================================================================================-->
+	<script type="text/javascript" src="vendor/animsition/js/animsition.min.js"></script>
+<!--===============================================================================================-->
+	<script type="text/javascript" src="vendor/bootstrap/js/popper.js"></script>
+	<script type="text/javascript" src="vendor/bootstrap/js/bootstrap.min.js"></script>
+<!--===============================================================================================-->
+	<script type="text/javascript" src="vendor/select2/select2.min.js"></script>
+<!--===============================================================================================-->
+	<script type="text/javascript" src="vendor/daterangepicker/moment.min.js"></script>
+	<script type="text/javascript" src="vendor/daterangepicker/daterangepicker.js"></script>
+<!--===============================================================================================-->
+	<script type="text/javascript" src="vendor/slick/slick.min.js"></script>
+	<script type="text/javascript" src="js/slick-custom.js"></script>
+<!--===============================================================================================-->
+	<script type="text/javascript" src="vendor/parallax100/parallax100.js"></script>
+	<script type="text/javascript">
+        $('.parallax100').parallax100();
+	</script>
+<!--===============================================================================================-->
+	<script type="text/javascript" src="vendor/countdowntime/countdowntime.js"></script>
+<!--===============================================================================================-->
+	<script type="text/javascript" src="vendor/lightbox2/js/lightbox.min.js"></script>
+<!--===============================================================================================-->
+	<script src="js/main.js"></script>
+
+	<script>
+	// AI Chat Widget Functionality
+	const aiChatButton = document.getElementById('aiChatButton');
+	const aiChatInterface = document.getElementById('aiChatInterface');
+	const aiChatClose = document.getElementById('aiChatClose');
+	const aiChatInput = document.getElementById('aiChatInput');
+	const aiChatSend = document.getElementById('aiChatSend');
+	const aiChatMessages = document.getElementById('aiChatMessages');
+
+	let isTyping = false;
+
+	// Knowledge base for The Cake Addict
+	const knowledgeBase = {
+		menu: {
+			cakes: ['Chocolate', 'Vanilla', 'Red Velvet', 'Carrot', 'Lemon', 'Strawberry', 'Funfetti', 'Black Forest'],
+			fillings: ['Buttercream', 'Cream Cheese', 'Chocolate Ganache', 'Fruit Preserves', 'Custard', 'Whipped Cream'],
+			specialties: ['Gulab Jamun Cheesecake', 'Raspberry Rose Cheesecake', 'Indian Fusion Desserts', 'Sugar-Free Options'],
+			treats: ['Cupcakes', 'Cakesicles', 'Custom Birthday Cakes', 'Wedding Cakes', 'Dessert Platters']
+		},
+		location: {
+			address: 'Beechwood Ave, Edison, Middlesex County, New Jersey, USA',
+			phone: '(347) 445-0878',
+			email: 'info@thecakeaddictsabrina.com'
+		},
+		hours: {
+			weekdays: 'Monday - Friday: 10 AM - 7 PM',
+			weekends: 'Saturday - Sunday: 11 AM - 5 PM'
+		},
+		ordering: {
+			methods: ['Phone call', 'Email', 'In-person visit', 'Quote form on website'],
+			customOrders: 'Yes, we specialize in custom cakes for all occasions',
+			advanceNotice: 'We recommend ordering custom cakes at least 48 hours in advance'
+		}
+	};
+
+	// AI Response Generator (simulating Gemini AI)
+	function generateAIResponse(userMessage) {
+		const message = userMessage.toLowerCase();
+		
+		// Menu-related queries
+		if (message.includes('menu') || message.includes('cake') || message.includes('offer')) {
+			return `🎂 We offer a wonderful variety of cakes and treats! Our popular flavors include: ${knowledgeBase.menu.cakes.join(', ')}. We also have specialties like ${knowledgeBase.menu.specialties.slice(0, 2).join(' and ')}. Would you like to know about any specific type?`;
+		}
+		
+		// Location queries
+		if (message.includes('location') || message.includes('address') || message.includes('where')) {
+			return `📍 We're located at ${knowledgeBase.location.address}. You can also call us at ${knowledgeBase.location.phone} or email ${knowledgeBase.location.email}. We'd love to see you!`;
+		}
+		
+		// Hours queries
+		if (message.includes('hour') || message.includes('open') || message.includes('time')) {
+			return `🕐 Our hours are:\n${knowledgeBase.hours.weekdays}\n${knowledgeBase.hours.weekends}\n\nFeel free to visit us during these times!`;
+		}
+		
+		// Ordering queries
+		if (message.includes('order') || message.includes('buy') || message.includes('purchase')) {
+			return `🛒 You can place an order by:\n• Calling us at ${knowledgeBase.location.phone}\n• Emailing ${knowledgeBase.location.email}\n• Visiting our bakery in person\n• Using our quote form\n\nFor custom cakes, we recommend ordering 48 hours in advance!`;
+		}
+		
+		// Custom cake queries
+		if (message.includes('custom') || message.includes('special') || message.includes('birthday') || message.includes('wedding')) {
+			return `✨ Yes! We specialize in custom cakes for all occasions - birthdays, weddings, anniversaries, and more. Each cake is handcrafted with love and can be customized to your taste and design preferences. Contact us to discuss your vision!`;
+		}
+		
+		// Price queries
+		if (message.includes('price') || message.includes('cost') || message.includes('how much')) {
+			return `💰 Our prices vary depending on size, design complexity, and ingredients. For accurate pricing, please contact us with your specific requirements. We offer competitive rates and exceptional quality! Use our quote form or call us directly.`;
+		}
+		
+		// Flavors queries
+		if (message.includes('flavor') || message.includes('taste')) {
+			return `🍰 Our cake flavors include: ${knowledgeBase.menu.cakes.join(', ')}. We also offer various fillings like ${knowledgeBase.menu.fillings.slice(0, 3).join(', ')}, and more! We can create custom flavor combinations too.`;
+		}
+		
+		// Specialties
+		if (message.includes('special') || message.includes('signature') || message.includes('indian')) {
+			return `🌟 Our signature specialties include Gulab Jamun Cheesecake and Raspberry Rose Cheesecake - they're absolutely divine! We also offer Indian fusion desserts and sugar-free options. These unique creations are what make us special!`;
+		}
+		
+		// General greeting
+		if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
+			return `👋 Hello! Welcome to The Cake Addict! I'm here to help you discover our delicious world of handcrafted cakes and treats. What would you like to know about?`;
+		}
+		
+		// Default response
+		return `🤖 I'd be happy to help you with information about our cakes, menu, location, hours, or ordering process. What specific information are you looking for? You can also call us at ${knowledgeBase.location.phone} for personalized assistance!`;
+	}
+
+	// Toggle chat interface
+	aiChatButton.addEventListener('click', () => {
+		aiChatInterface.style.display = aiChatInterface.style.display === 'flex' ? 'none' : 'flex';
+	});
+
+	aiChatClose.addEventListener('click', () => {
+		aiChatInterface.style.display = 'none';
+	});
+
+	// Send message function
+	function sendMessage() {
+		const message = aiChatInput.value.trim();
+		if (message && !isTyping) {
+			// Add user message
+			addMessage(message, 'user');
+			aiChatInput.value = '';
+			
+			// Show typing indicator
+			showTypingIndicator();
+			
+			// Generate and show AI response after delay
+			setTimeout(() => {
+				hideTypingIndicator();
+				const response = generateAIResponse(message);
+				addMessage(response, 'ai');
+			}, 1500 + Math.random() * 1000); // Random delay between 1.5-2.5 seconds
+		}
+	}
+
+	// Add message to chat
+	function addMessage(text, sender) {
+		const messageDiv = document.createElement('div');
+		messageDiv.className = sender === 'user' ? 'user-message' : 'ai-message';
+		messageDiv.textContent = text;
+		aiChatMessages.appendChild(messageDiv);
+		aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+	}
+
+	// Show typing indicator
+	function showTypingIndicator() {
+		isTyping = true;
+		const typingDiv = document.createElement('div');
+		typingDiv.className = 'typing-indicator';
+		typingDiv.id = 'typing-indicator';
+		typingDiv.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+		aiChatMessages.appendChild(typingDiv);
+		aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+	}
+
+	// Hide typing indicator
+	function hideTypingIndicator() {
+		isTyping = false;
+		const typingIndicator = document.getElementById('typing-indicator');
+		if (typingIndicator) {
+			typingIndicator.remove();
+		}
+	}
+
+	// Quick reply function
+	function sendQuickReply(message) {
+		if (!isTyping) {
+			addMessage(message, 'user');
+			showTypingIndicator();
+			
+			setTimeout(() => {
+				hideTypingIndicator();
+				const response = generateAIResponse(message);
+				addMessage(response, 'ai');
+			}, 1000 + Math.random() * 500);
+		}
+	}
+
+	// Event listeners
+	aiChatSend.addEventListener('click', sendMessage);
+	aiChatInput.addEventListener('keypress', (e) => {
+		if (e.key === 'Enter') {
+			sendMessage();
+		}
+	});
+
+	// Make sendQuickReply globally available
+	window.sendQuickReply = sendQuickReply;
+	</script>
+
+</body>
+</html>
